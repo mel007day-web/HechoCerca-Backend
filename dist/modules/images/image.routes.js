@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const image_controller_1 = require("./image.controller");
+const upload_middleware_1 = require("../../middlewares/upload.middleware");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.post('/upload', auth_middleware_1.authenticate, (0, auth_middleware_1.authorize)('admin', 'productor'), (0, upload_middleware_1.uploadSingle)('imagen'), image_controller_1.upload);
+router.get('/:id', image_controller_1.getById);
+router.delete('/:id', auth_middleware_1.authenticate, (0, auth_middleware_1.authorize)('admin'), image_controller_1.remove);
+exports.default = router;
